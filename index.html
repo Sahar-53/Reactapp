@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>React Example</title>
+
+</head>
+<body>
+    <div id="root"></div>
+    <!-- React and ReactDOM CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script> <!-- for creating and utilising React components -->
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script> <!-- //for rendering React components to the DOM/HTML -->
+    <script>
+        function App() {
+            return React.createElement("div", null,
+            React.createElement("header", {style: {fontSize: "20px"}}, "My first React app!"), // React.createElement is used to create a React Element
+            React.createElement(ProfileCard)); // ProfileCard component is used inside the App component
+        }
+        
+        function ProfileCard () {
+            return React.createElement ("div", {className: "profile-card}"},
+            React.createElement ("img", {src: "dean.jpg", style: {width: "250px", height: "300px"}}),
+            React.createElement ("h2", null, "Name: Dean Winchester"),
+            React.createElement ("p", null, "Profession: Hunter"),
+            React.createElement ("p", null, "Bio: Dean Winchester is a fictional character from the television series Supernatural portrayed by actor Jensen Ackles. Dean is one of the two main protagonists of the show, alongside his younger brother Sam Winchester. The series follows their adventures as they hunt demons, ghosts, monsters, and other supernatural beings.")
+         );
+        }
+
+ const root = ReactDOM.createRoot(document.getElementById("root")); // ReactDOM.createRoot is used to create a root for rendering React components
+ root.render(React.createElement(App)); // root.render is used to render a React component to the DOM/HTML
+
+    </script>
+</body>
+</html>
